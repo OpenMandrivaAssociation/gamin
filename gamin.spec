@@ -25,7 +25,7 @@ BuildRequires:	libtool-base
 BuildRequires:	slibtool
 BuildRequires:	make
 BuildRequires:	pkgconfig(glib-2.0)
-BuildRequires:	pkgconfig(python2)
+Obsoletes:	python-%{name} < %{EVRD}
 Requires:	%{libname} = %{version}-%{release}
 Requires:	%{libfam} = %{version}-%{release}
 
@@ -33,15 +33,6 @@ Requires:	%{libfam} = %{version}-%{release}
 This C library provides an API and ABI compatible file alteration
 monitor mechanism compatible with FAM but not dependent on a system wide
 daemon.
-
-%package -n python-%{name}
-Summary:	Python bindings for the gamin library
-Group:		Development/Python
-
-%description -n python-%{name}
-This package contains a module that allow monitoring of
-files and directories from the Python language based on the support
-of the gamin package.
 
 %package -n %{libname}
 Summary:	Dynamic library for Gamin
@@ -82,16 +73,15 @@ daemon.
 sed -i 's/AM_CONFIG_HEADER/AC_CONFIG_HEADER/g' configure.in
 sed -i 's/AM_PROG_CC_STDC/AC_PROG_CC/g' configure.in
 autoreconf -fi
-export PYTHON=%{_bindir}/python2
 %configure \
 	--disable-static \
+	--without-python \
 	--enable-inotify
 
 %make_build
 
 %install
 %make_install
-rm -f %{buildroot}%{_libdir}/python%{pyver}/site-packages/_gamin.a
 
 %files
 %doc AUTHORS ChangeLog README Copyright TODO
@@ -109,8 +99,3 @@ rm -f %{buildroot}%{_libdir}/python%{pyver}/site-packages/_gamin.a
 %{_libdir}/libgamin_shared.a
 %{_includedir}/fam.h
 %{_libdir}/pkgconfig/gamin.pc
-
-%files -n python-%{name}
-%doc python/tests/*.py
-%doc doc/python.html
-%{py2_platsitedir}/*gamin*
