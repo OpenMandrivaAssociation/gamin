@@ -21,6 +21,8 @@ Patch2:		gamin-0.1.10-no-abstract-sockets.patch
 Patch3:		gamin-return.patch
 # clang rejects the implicit function declarations this code relied on.
 Patch4:		gamin-implicit-decl.patch
+# -lgamin-1 does not see slibtool's .libs library.
+Patch5:		gamin-slibtool-testgam.patch
 BuildRequires:	autoconf
 BuildRequires:	automake
 BuildRequires:	slibtool

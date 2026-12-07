@@ -1,0 +1,15 @@
+slibtool keeps the uninstalled shared library in .libs. Linking with
+-L../libgamin -lgamin-1 only succeeds when a system libgamin is already
+installed. Link the libtool archive so the in-tree library is used.
+
+--- a/tests/Makefile.am
++++ b/tests/Makefile.am
+@@ -10,7 +10,7 @@ LDADD = $(top_builddir)/libgamin/libgamin-1.la
+ testgam_SOURCES = testing.c
+ testgam_LDFLAGS =
+ testgam_DEPENDENCIES = $(DEPS)
+-testgam_LDADD= $(LDADDS) -L$(top_builddir)/libgamin -lgamin-1
++testgam_LDADD= $(LDADDS) $(top_builddir)/libgamin/libgamin-1.la
+ 
+ dist-hook:
+ 	(cd $(srcdir) ; tar -cf - --exclude CVS scenario result ) | (cd $(distdir); tar xf -)
