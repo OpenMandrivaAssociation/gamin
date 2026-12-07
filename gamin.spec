@@ -23,7 +23,6 @@ Patch3:		gamin-return.patch
 Patch4:		gamin-implicit-decl.patch
 BuildRequires:	autoconf
 BuildRequires:	automake
-BuildRequires:	libtool-base
 BuildRequires:	slibtool
 BuildRequires:	make
 BuildRequires:	pkgconfig(glib-2.0)
@@ -74,6 +73,10 @@ daemon.
 %build
 sed -i 's/AM_CONFIG_HEADER/AC_CONFIG_HEADER/g' configure.in
 sed -i 's/AM_PROG_CC_STDC/AC_PROG_CC/g' configure.in
+# GNU libtool.m4 appends ltmain.sh into the generated libtool script.
+# slibtool's ltmain.sh exits immediately, so gam_server and the shared
+# libraries were never linked. Use slibtool's macros instead.
+export ACLOCAL_PATH="/usr/share/slibtool${ACLOCAL_PATH:+:$ACLOCAL_PATH}"
 autoreconf -fi
 %configure \
 	--disable-static \
